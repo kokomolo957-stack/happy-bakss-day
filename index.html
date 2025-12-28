@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Bakss Day 🌿</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#1db954,#063b1c,#020f08);
+  color:#eaffea;
+  overflow-x:hidden;
+}
+
+/* ===== HERO ===== */
+.hero{text-align:center;padding:30px 20px}
+.hero h1{font-size:3.4rem;text-shadow:0 0 25px rgba(57,255,20,.8)}
+.hero p{opacity:.85;margin-top:10px}
+
+/* ===== BUTTON ===== */
+.wrap{text-align:center;margin-top:30px}
+#toggle{display:none}
+.btn{
+  display:inline-block;
+  padding:18px 55px;
+  border-radius:50px;
+  background:linear-gradient(135deg,#39ff14,#1db954);
+  color:#02210f;
+  font-weight:900;
+  font-size:1.2rem;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(57,255,20,.7);
+  transition:.4s;
+}
+.btn:hover{transform:scale(1.1)}
+
+.surprise{
+  max-height:0;
+  overflow:hidden;
+  transition:1.4s ease;
+}
+#toggle:checked~.surprise{max-height:7000px}
+
+/* ===== CARD ===== */
+.card{
+  margin:70px auto;
+  max-width:1000px;
+  padding:60px;
+  border-radius:35px;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(18px);
+  text-align:center;
+  box-shadow:0 0 60px rgba(57,255,20,.4);
+}
+.card h2{font-size:3rem;color:#7CFF6B}
+.card span{display:block;margin-top:15px;opacity:.9}
+
+/* ===== EQUALIZER ===== */
+.eq{display:flex;justify-content:center;gap:6px;margin:30px 0}
+.eq span{
+  width:8px;height:15px;background:#7CFF6B;
+  animation:beat 1s infinite ease-in-out;
+}
+.eq span:nth-child(2){animation-delay:.2s}
+.eq span:nth-child(3){animation-delay:.4s}
+.eq span:nth-child(4){animation-delay:.6s}
+.eq span:nth-child(5){animation-delay:.8s}
+@keyframes beat{50%{height:55px}}
+
+/* ===================== */
+/*  AUTO SLIDER GALLERY  */
+/* ===================== */
+.slider{
+  overflow:hidden;
+  width:100%;
+  margin-top:40px;
+}
+
+/* ⏸️ PAUSE SAAT HOVER */
+.slider:hover .track{
+  animation-play-state: paused;
+}
+
+.track{
+  display:flex;
+  width:calc(320px * 12);
+  animation:slide 35s linear infinite;
+}
+
+.slide{
+  width:320px;
+  height:260px;
+  margin:0 12px;
+  border-radius:25px;
+  overflow:hidden;
+  position:relative;
+  cursor:pointer;
+}
+
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.6s;
+}
+
+/* ===== HOVER ZOOM + GLOW BEDA WARNA ===== */
+.slide:nth-child(1):hover{box-shadow:0 0 40px #39ff14}
+.slide:nth-child(2):hover{box-shadow:0 0 40px #00ffff}
+.slide:nth-child(3):hover{box-shadow:0 0 40px #ff00ff}
+.slide:nth-child(4):hover{box-shadow:0 0 40px #ffff00}
+.slide:nth-child(5):hover{box-shadow:0 0 40px #ff6600}
+.slide:nth-child(6):hover{box-shadow:0 0 40px #00ff88}
+
+.slide:hover img{transform:scale(1.15)}
+
+@keyframes slide{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* ===== FULL SCREEN MODAL ===== */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+.modal img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:25px;
+  box-shadow:0 0 60px rgba(57,255,20,.8);
+  animation:fadeIn .5s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.9)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* ===== FALLING GANJA LEAVES ===== */
+.leaf{
+  position:fixed;
+  top:-160px;
+  width:80px;
+  opacity:.9;
+  animation:
+    fall linear infinite,
+    sway ease-in-out infinite;
+  filter:drop-shadow(0 0 10px rgba(57,255,20,.6));
+}
+.leaf svg{width:100%}
+
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(var(--r))}
+}
+@keyframes sway{
+  0%{margin-left:0}
+  25%{margin-left:-40px}
+  50%{margin-left:40px}
+  75%{margin-left:-25px}
+  100%{margin-left:0}
+}
+
+/* ===== SMOKE ===== */
+.smoke{
+  position:fixed;
+  bottom:-200px;
+  width:400px;
+  height:400px;
+  background:radial-gradient(circle,rgba(57,255,20,.25),transparent 70%);
+  filter:blur(60px);
+  animation:smokeMove 30s infinite linear;
+  opacity:.4;
+}
+.smoke:nth-child(1){left:-10%}
+.smoke:nth-child(2){left:30%;animation-duration:35s}
+.smoke:nth-child(3){left:70%;animation-duration:40s}
+@keyframes smokeMove{
+  to{transform:translateY(-140vh) translateX(200px)}
+}
+
+footer{text-align:center;padding:40px;opacity:.6}
+</style>
+</head>
+
+<body>
+
+<!-- SMOKE -->
+<div class="smoke"></div>
+<div class="smoke"></div>
+<div class="smoke"></div>
+
+<section class="hero">
+<h1>Green Vibes Only 🌿</h1>
+<p>Tenang, alami, dan penuh kejutan</p>
+</section>
+
+<div class="wrap">
+<input type="checkbox" id="toggle">
+<label for="toggle" class="btn">🎁 Klik Kejutan</label>
+
+<div class="surprise">
+<div class="card">
+<h2>🎉 HAPPY BAKSS DAY 🎉</h2>
+<span>Semoga harimu setenang angin dan sehangat hijau 🌿</span>
+
+<div class="eq">
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- ===== SLIDER ===== -->
+<div class="slider">
+  <div class="track">
+    <!-- DUPLIKASI UNTUK LOOP HALUS -->
+    <div class="slide"><img src="img1.jpg" onclick="openModal(this.src)"></div>
+    <div class="slide"><img src="img2.jpg" onclick="openModal(this.src)"></div>
+    <div class="slide"><img src="img3.jpg" onclick="openModal(this.src)"></div>
+    <div class="slide"><img src="img4.jpg" onclick="openModal(this.src)"></div>
+    <div class="slide"><img src="img5.jpg" onclick="openModal(this.src)"></div>
+    <div class="slide"><img src="img6.jpg" onclick="openModal(this.src)"></div>
+
+    <div class="slide"><img src="img1.jpg" onclick="openModal(this.src)"></div>
+    <div class="slide"><img src="img2.jpg" onclick="openModal(this.src)"></div>
+    <div class="slide"><img src="img3.jpg" onclick="openModal(this.src)"></div>
+    <div class="slide"><img src="img4.jpg" onclick="openModal(this.src)"></div>
+    <div class="slide"><img src="img5.jpg" onclick="openModal(this.src)"></div>
+    <div class="slide"><img src="img6.jpg" onclick="openModal(this.src)"></div>
+  </div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="imgModal" onclick="closeModal()">
+  <img id="modalImg">
+</div>
+
+<audio id="music" loop>
+<source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ===== MODAL ===== */
+function openModal(src){
+  document.getElementById('modalImg').src=src;
+  document.getElementById('imgModal').style.display='flex';
+}
+function closeModal(){
+  document.getElementById('imgModal').style.display='none';
+}
+
+/* ===== GANJA LEAVES ===== */
+const svg=`
+<svg viewBox="0 0 512 512">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#9CFF8F"/>
+<stop offset="100%" stop-color="#1db954"/>
+</linearGradient>
+</defs>
+<path d="M256 20 C250 90 230 140 200 190 C170 140 140 110 100 90
+C120 150 130 200 140 250 C90 230 60 230 30 240
+C90 270 130 300 160 340 C200 300 230 280 256 260
+C282 280 312 300 352 340 C382 300 422 270 482 240
+C452 230 422 230 372 250 C382 200 392 150 412 90
+C372 110 342 140 312 190 C282 140 262 90 256 20 Z"
+fill="url(#g)"/>
+</svg>`;
+
+for(let i=0;i<18;i++){
+  const l=document.createElement('div');
+  l.className='leaf';
+  l.innerHTML=svg;
+  l.style.left=Math.random()*100+'vw';
+  l.style.animationDuration=(14+Math.random()*18)+'s';
+  l.style.animationDelay=(Math.random()*10)+'s';
+  l.style.setProperty('--r',(Math.random()*720-360)+'deg');
+  l.style.transform=`scale(${0.35+Math.random()})`;
+  document.body.appendChild(l);
+}
+
+/* ===== MUSIC ===== */
+document.querySelector('.btn').onclick=()=>{
+  document.getElementById('music').play();
+};
+</script>
+
+<footer>Made with 🌿💚</footer>
+
+</body>
+</html>
